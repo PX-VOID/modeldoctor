@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>modeldoctor — key audit bench</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%230B0E13'/%3E%3Ccircle cx='8' cy='8' r='4' fill='%23FFB224'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="frame">
+
+  <header class="mast">
+    <div class="mast-brand">
+      <span class="dot" aria-hidden="true"></span>
+      <h1>modeldoctor</h1>
+      <span class="ver" id="ver">v1.1.0</span>
+    </div>
+    <p class="mast-tag">a bench that tells you what your API key can do</p>
+  </header>
+
+  <form class="panel controls" id="setup">
+    <div class="row">
+      <label class="field grow">
+        <span class="field-label">Provider</span>
+        <select id="provider" autocomplete="off"></select>
+      </label>
+      <label class="field grow" id="baseField" hidden>
+        <span class="field-label">Base URL <span class="hint">openai-compatible</span></span>
+        <input id="base" placeholder="https://host/v1" spellcheck="false" autocomplete="off">
+      </label>
+      <div class="field endpoint">
+        <span class="field-label">Endpoint</span>
+        <code id="endpoint">–</code>
+      </div>
+    </div>
+
+    <div class="row">
+      <label class="field grow">
+        <span class="field-label">API key</span>
+        <span class="keywrap">
+          <input id="key" type="password" autocomplete="off" spellcheck="false" placeholder="sk-…" class="mono">
+          <button type="button" id="toggleKey" class="ghost" aria-pressed="false">show</button>
+        </span>
+      </label>
+      <label class="field verify">
+        <span class="field-label">Verify each model <span class="hint">one 1-token call</span></span>
+        <span class="switch">
+          <input type="checkbox" id="verify" checked>
+          <span class="track" aria-hidden="true"></span>
+        </span>
+      </label>
+      <label class="field conc">
+        <span class="field-label">Parallel calls <output id="concOut">5</output></span>
+        <input type="range" id="concurrency" min="1" max="20" value="5">
+      </label>
+    </div>
+
+    <div class="row actions">
+      <label class="remember">
+        <input type="checkbox" id="remember">
+        <span>keep key in this browser</span>
+      </label>
+      <button type="submit" id="run" class="primary">Start audit</button>
+    </div>
+  </form>
+
+  <section class="strip" id="strip" hidden aria-live="polite">
+    <div class="strip-line mono" id="stripLine"></div>
+    <div class="strip-bar" aria-hidden="true"><div id="stripFill"></div></div>
+  </section>
+
+  <section class="summary mono" id="summary" hidden aria-live="polite"></section>
+
+  <section class="panel results">
+    <div class="toolbar">
+      <input id="filter" class="mono" placeholder="filter models…" spellcheck="false" autocomplete="off">
+      <label class="check"><input type="checkbox" id="onlyWorking"><span>working only</span></label>
+      <span class="spacer"></span>
+      <button type="button" id="export" class="ghost" disabled>export json</button>
+    </div>
+    <div class="table-wrap">
+      <table id="resultsTable">
+        <thead>
+          <tr>
+            <th class="col-status">RESULT</th>
+            <th class="sortable" data-sort="id">MODEL</th>
+            <th>NAME</th>
+            <th class="num">CONTEXT</th>
+            <th class="num">OUTPUT</th>
+            <th class="num">PRICE $/1M</th>
+            <th class="num sortable" data-sort="ms">LATENCY</th>
+          </tr>
+        </thead>
+        <tbody id="tbody"></tbody>
+      </table>
+      <div class="empty mono" id="empty">No audit yet — pick a provider, enter a key, start.</div>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <p>Your key is sent only to the provider you choose — this page runs on your machine.</p>
+    <p id="privacy">Nothing is stored unless you tick “keep key in this browser”.</p>
+  </footer>
+
+</div>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,17 @@
+{
+  "name": "modeldoctor",
+  "version": "1.0.0",
+  "description": "Probe any AI provider API key: list all accessible models with stats and verify each one with a live test call",
+  "type": "module",
+  "bin": {
+    "modeldoctor": "./modeldoctor.js"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "ui": "node server.js"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "license": "MIT"
+}
